@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Website</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        
+        /* Navigation Style */
+        nav { background: #333; padding: 10px; border-radius: 5px; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; cursor: pointer; }
+        nav a:hover { text-decoration: underline; color: #4CAF50; }
+
+        /* Hide all sections by default */
+        .page-section { display: none; padding: 20px; border: 1px solid #ddd; margin-top: 10px; }
+
+        /* This class will show the active section */
+        .active { display: block; }
+    </style>
+</head>
+<body>
+
+    <h1>My Website</h1>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('contact')">Contact Us</a>
+        <a href="https://www.wikipedia.org" target="_blank">External: Wikipedia</a>
+    </nav>
+
+    <div id="home" class="page-section active">
+        <h2>Home</h2>
+        <p>Welcome to the <strong>Home</strong> page. This content is visible by default.</p>
+    </div>
+
+    <div id="about" class="page-section">
+        <h2>About</h2>
+        <p>This is the <strong>About</strong> section. You navigated here without leaving the file!</p>
+    </div>
+
+    <div id="contact" class="page-section">
+        <h2>Contact Us</h2>
+        <p>Email: support@example.com</p>
+        <p>Phone: +1 234 567 890</p>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // 1. Find all sections with the class 'page-section'
+            let sections = document.querySelectorAll('.page-section');
+
+            // 2. Loop through them and hide them all
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 3. Show only the one that was clicked
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
